@@ -77,6 +77,7 @@ src/
 └── store/            # Zustand stores
 
 supabase/
+├── migrations/        # Timestamped SQL migrations (source of truth for the DB)
 └── functions/
     └── notify-telegram/   # Deno edge function for Telegram alerts
 ```
@@ -121,7 +122,22 @@ npm run build
 
 ## Database Setup
 
-Run the following SQL in your Supabase **SQL Editor** to create the required tables, views, and security policies.
+The authoritative database definition lives in [`supabase/migrations/`](supabase/migrations/). Apply the files in filename order — either paste each file into the Supabase **SQL Editor**, or use the CLI once the project is linked (`supabase link --project-ref <YOUR_PROJECT_REF>` then `supabase db push`):
+
+1. `20251220000000_init_schema.sql` — tables, `community_stats` view, grants
+2. `20251220000001_rls_policies.sql` — RLS enablement and policies
+3. `20251220000002_seed_system_config.sql` — form/config seed rows
+4. `20251220000003_telegram_triggers.sql` — `pg_net` + Telegram notification triggers (contains `<YOUR_PROJECT_REF>` / `<YOUR_ANON_KEY>` placeholders; see [`docs/TELEGRAM_TRIGGER_SETUP.md`](docs/TELEGRAM_TRIGGER_SETUP.md) for the post-setup substitution step)
+
+The SQL blocks below are kept as a readable mirror of those migrations; if they ever disagree, the migration files win.
+
+### Post-migration manual steps
+
+These cannot be done through SQL and are required for a fully working deployment:
+
+- **Storage bucket** — create a public bucket named `project_screenshots` (see the Storage Bucket section below).
+- **Edge function** — deploy `notify-telegram` and set its `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` secrets (see the Supabase Edge Function section below), then finish the trigger placeholders per `docs/TELEGRAM_TRIGGER_SETUP.md`.
+- **Admin user** — create the auth user used to sign in at `/login` (see the Admin Access section below).
 
 ### Create Tables
 
@@ -140,7 +156,7 @@ CREATE TABLE public.guests (
   is_verified BOOLEAN DEFAULT false,
   is_anonymous BOOLEAN DEFAULT false,
   discord_handle TEXT,
-  twitter_x TEXT,
+  twitter TEXT,
   availability TEXT,
   preferred_topics TEXT,
   CONSTRAINT guests_pkey PRIMARY KEY (id)
@@ -312,7 +328,7 @@ CREATE TRIGGER on_project_submitted
   FOR EACH ROW EXECUTE FUNCTION public.handle_telegram_notification();
 ```
 
-Replace `<YOUR_PROJECT_REF>` with your Supabase project reference and `<YOUR_ANON_KEY>` with your project's anon key.
+Replace `<YOUR_PROJECT_REF>` with your Supabase project reference and `<YOUR_ANON_KEY>` with your project's anon key. The same placeholder rules apply to `supabase/migrations/20251220000003_telegram_triggers.sql`; [`docs/TELEGRAM_TRIGGER_SETUP.md`](docs/TELEGRAM_TRIGGER_SETUP.md) walks through the exact substitution once the new project exists.
 
 ---
 
