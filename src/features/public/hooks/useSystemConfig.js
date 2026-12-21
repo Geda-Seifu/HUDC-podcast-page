@@ -6,7 +6,7 @@ export function useSystemConfig() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedFiles,setSelectedFiles] = useState([])
 
-  const { data: configs, isLoading } = useQuery({
+  const { data: configs, isLoading, isError } = useQuery({
     queryKey: ['system_config'],
     queryFn: async () => {
       const { data, error } = await supabase.from('system_config').select('*');
@@ -24,6 +24,7 @@ export function useSystemConfig() {
   return {
     configs,
     isLoading,
+    isError,
     isSubmitting,
     setIsSubmitting, // We return this so you can control it in your handleSubmit
     getDBConfig,

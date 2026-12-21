@@ -149,40 +149,49 @@ export default function GuestDetailsModal({ guest, onClose }) {
 
 // --- Sub-Components for Cleanliness ---
 
-const ContactItem = ({ icon: Icon, value, color }) => (
-  <div className="flex items-center gap-3 text-hudc-dark/60">
-    <Icon className={`w-3.5 h-3.5 ${color}`} />
-    <span className="text-[11px] font-mono font-bold truncate">{value || "N/A"}</span>
-  </div>
-);
-
-const QuickLink = ({ icon: Icon, label, url, color }) => (
-  <a 
-    href={url} 
-    target="_blank" 
-    rel="noreferrer"
-    className={`flex items-center justify-center gap-2 p-3 bg-white border border-hudc-light/20 rounded-sm text-[10px] font-mono font-bold hover:border-hudc-blue transition-all group ${!url && 'opacity-30 pointer-events-none'}`}
-  >
-    <Icon className={`w-3.5 h-3.5 ${color} group-hover:scale-110 transition-transform`} /> {label}
-  </a>
-);
-
-const ManifestRow = ({ label, value, icon: Icon, isLink }) => (
-  <div className="space-y-1.5">
-    <div className="flex items-center gap-2">
-        <Icon className="w-3 h-3 text-hudc-blue/50" />
-        <p className="text-[9px] font-mono font-bold text-hudc-blue uppercase tracking-tighter">{label}</p>
+const ContactItem = ({ icon, value, color }) => {
+  const Icon = icon;
+  return (
+    <div className="flex items-center gap-3 text-hudc-dark/60">
+      <Icon className={`w-3.5 h-3.5 ${color}`} />
+      <span className="text-[11px] font-mono font-bold truncate">{value || "N/A"}</span>
     </div>
-    {value ? (
-      isLink ? (
-        <a href={value} target="_blank" rel="noreferrer" className="text-[11px] font-mono text-hudc-dark/80 hover:text-hudc-blue underline flex items-center gap-1 break-all">
-          {value} <ExternalLink className="w-2.5 h-2.5 shrink-0" />
-        </a>
+  );
+};
+
+const QuickLink = ({ icon, label, url, color }) => {
+  const Icon = icon;
+  return (
+    <a 
+      href={url} 
+      target="_blank" 
+      rel="noreferrer"
+      className={`flex items-center justify-center gap-2 p-3 bg-white border border-hudc-light/20 rounded-sm text-[10px] font-mono font-bold hover:border-hudc-blue transition-all group ${!url && 'opacity-30 pointer-events-none'}`}
+    >
+      <Icon className={`w-3.5 h-3.5 ${color} group-hover:scale-110 transition-transform`} /> {label}
+    </a>
+  );
+};
+
+const ManifestRow = ({ label, value, icon, isLink }) => {
+  const Icon = icon;
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-2">
+          <Icon className="w-3 h-3 text-hudc-blue/50" />
+          <p className="text-[9px] font-mono font-bold text-hudc-blue uppercase tracking-tighter">{label}</p>
+      </div>
+      {value ? (
+        isLink ? (
+          <a href={value} target="_blank" rel="noreferrer" className="text-[11px] font-mono text-hudc-dark/80 hover:text-hudc-blue underline flex items-center gap-1 break-all">
+            {value} <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+          </a>
+        ) : (
+          <p className="text-[11px] font-mono text-hudc-dark/80 leading-relaxed">{value}</p>
+        )
       ) : (
-        <p className="text-[11px] font-mono text-hudc-dark/80 leading-relaxed">{value}</p>
-      )
-    ) : (
-      <p className="text-[10px] font-mono text-hudc-dark/20 uppercase italic font-bold tracking-widest">missing_data</p>
-    )}
-  </div>
-);
+        <p className="text-[10px] font-mono text-hudc-dark/20 uppercase italic font-bold tracking-widest">missing_data</p>
+      )}
+    </div>
+  );
+};

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useProjects } from "./hooks/useProject";
 import Loading from "../../components/animation/Loading";
 import ProjectManagerHead from "./components/ProjectManagerHead";

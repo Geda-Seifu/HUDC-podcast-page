@@ -37,7 +37,7 @@ export default function Footer() {
               </p>
               <div className="flex gap-3">
                 {[Twitter, Github, Linkedin].map((Icon, idx) => (
-                  <a key={idx} href="#" className="p-2 border border-hudc-light/20 rounded-4sm text-hudc-dark/40 hover:text-hudc-blue hover:border-hudc-blue/50 transition-all bg-white/50">
+                  <a key={idx} href="#" className="p-2 border border-hudc-light/20 rounded-sm text-hudc-dark/40 hover:text-hudc-blue hover:border-hudc-blue/50 transition-all bg-white/50">
                     <Icon className="w-3.5 h-3.5" />
                   </a>
                 ))}
@@ -50,10 +50,14 @@ export default function Footer() {
                 <ChevronRight className="w-3 h-3" /> index
               </h4>
               <ul className="space-y-3">
-                {['Suggest_Guest', 'Showcase_Build', 'Project_Gallery'].map((item) => (
-                  <li key={item}>
-                    <a href={`#${item.toLowerCase().split('_')[0]}`} className="text-[11px] font-mono text-hudc-dark/60 hover:text-hudc-blue transition-colors">
-                      {item}
+                {[
+                  { label: 'Suggest_Guest', href: '#suggest' },
+                  { label: 'Showcase_Build', href: '#showcase' },
+                  { label: 'Project_Gallery', href: '#gallery' },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href} className="text-[11px] font-mono text-hudc-dark/60 hover:text-hudc-blue transition-colors">
+                      {item.label}
                     </a>
                   </li>
                 ))}
@@ -70,7 +74,7 @@ export default function Footer() {
               © {currentYear} HUDC_COMMUNITY // v1.0.4-STABLE
             </p>
             
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-hudc-blue/5 border border-hudc-blue/10 rounded-4sm">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-hudc-blue/5 border border-hudc-blue/10 rounded-sm">
               <p className="text-[9px] font-mono text-hudc-dark/60 flex items-center gap-1">
                 ENGINEERED WITH <Heart className="w-3 h-3 text-red-500 fill-red-500 animate-pulse" /> BY 
                 <span className="text-hudc-blue font-bold ml-1 uppercase">HUDC_Devs</span>

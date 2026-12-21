@@ -1,8 +1,18 @@
 // components/ScreenshotUpload.jsx
-import React, { useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Image, X, Plus } from 'lucide-react';
 
 export default function ScreenshotUpload({ selectedFiles, setSelectedFiles,isRequired }) {
+  const previewUrls = useMemo(
+    () => selectedFiles.map((file) => URL.createObjectURL(file)),
+    [selectedFiles]
+  );
+
+  useEffect(() => {
+    return () => {
+      previewUrls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [previewUrls]);
   
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files);
@@ -34,9 +44,9 @@ export default function ScreenshotUpload({ selectedFiles, setSelectedFiles,isReq
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* Previews */}
         {selectedFiles.map((file, index) => (
-          <div key={index} className="relative aspect-video bg-hudc-bg border border-hudc-light/20 rounded-sm overflow-hidden group">
+          <div key={`${file.name}-${file.lastModified}-${index}`} className="relative aspect-video bg-hudc-bg border border-hudc-light/20 rounded-sm overflow-hidden group">
             <img 
-              src={URL.createObjectURL(file)} 
+              src={previewUrls[index]} 
               alt="preview" 
               className="w-full h-full object-cover"
             />

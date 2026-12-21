@@ -13,7 +13,7 @@ export default function useScrollReveal() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 } // Triggers when 10% of the element is visible
+      { threshold: 0.01 } // Triggers even for tall sections on small viewports
     );
 
     if (elementRef.current) {

@@ -8,7 +8,6 @@ export default function StatsOverview() {
   
   // Calculate specific metrics
   const pendingProjects = projects.filter(p => !p.is_approved).length;
-  const approvedProjects = projects.filter(p => p.is_approved).length;
 
   const stats = [
     {

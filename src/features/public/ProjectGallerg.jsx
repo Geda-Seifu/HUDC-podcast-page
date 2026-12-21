@@ -86,7 +86,6 @@ export default function ProjectGallery() {
             <div
               key={project.id}
               className="group bg-white border border-hudc-light/30 rounded-sm hover:border-hudc-blue/50 transition-all flex flex-col shadow-sm hover:shadow-md"
-              git
             >
             <div className="p-6 flex flex-col grow">
               {/* Header: Project Name & Repo Links */}
@@ -169,7 +168,7 @@ export default function ProjectGallery() {
           <button
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="flex items-center gap-3 px-8 py-3 bg-white border border-hudc-light\/30 text-hudc-dark font-mono text-xs font-bold rounded-sm hover:bg-hudc-bg transition-all border-b-4 border-black/10 active:border-b-0 active:translate-y-0.5 disabled:opacity-50"
+            className="flex items-center gap-3 px-8 py-3 bg-white border border-hudc-light/30 text-hudc-dark font-mono text-xs font-bold rounded-sm hover:bg-hudc-bg transition-all border-b-4 border-black/10 active:border-b-0 active:translate-y-0.5 disabled:opacity-50"
           >
             <Terminal className="w-4 h-4 text-hudc-blue" />
             {isFetchingNextPage ? "FETCHING_SEGMENT..." : "> fetch_more_builds"}

@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import React from "react";
 import {
   Rocket,
   Github,
@@ -16,7 +15,6 @@ import {
   Disc,
   Tag,
 } from "lucide-react";
-import { supabase } from "../../lib/supabaseClient";
 import { submitProject, uploadScreenshots } from "../../api/index.js";
 import StatusIndicator from "./components/StatusIndicator.jsx";
 import ModeIndicator from "./components/ModeIndicator.jsx";
@@ -122,6 +120,7 @@ const PROJECT_FIELDS = [
 export default function ProjectForm({ isOpen }) {
   const {
     isLoading,
+    isError,
     isSubmitting,
     setIsSubmitting,
     getDBConfig,
@@ -135,30 +134,31 @@ export default function ProjectForm({ isOpen }) {
     e.preventDefault();
     setIsSubmitting(true);
 
-    let screenshotUrls = [];
-    if (selectedFiles.length > 0) {
-      screenshotUrls = await uploadScreenshots(selectedFiles);
-    }
-    const formData = new FormData(e.target);
-    const rawData = Object.fromEntries(formData.entries());
-
-    // Logic: Convert comma-separated string to Array for the database
-    const projectData = {
-      ...rawData,
-      tech_stack: rawData.tech_stack
-        ? rawData.tech_stack.split(",").map((s) => s.trim())
-        : [],
-      screenshots: screenshotUrls,
-      is_approved: false, // Default for manual review
-    };
-
     try {
+      let screenshotUrls = [];
+      if (selectedFiles.length > 0) {
+        screenshotUrls = await uploadScreenshots(selectedFiles);
+      }
+      const formData = new FormData(e.target);
+      const rawData = Object.fromEntries(formData.entries());
+
+      // Logic: Convert comma-separated string to Array for the database
+      const projectData = {
+        ...rawData,
+        tech_stack: rawData.tech_stack
+          ? rawData.tech_stack.split(",").map((s) => s.trim())
+          : [],
+        screenshots: screenshotUrls,
+        is_approved: false, // Default for manual review
+      };
+
       await submitProject(projectData);
       setSelectedFiles([]); // Clear selected files after successful upload
       e.target.reset();
       showToast("SUCCESS: Manifest_Pushed","success")
     } catch (error) {
-      showToast("Error","error")
+      console.error("Project submission failed:", error);
+      showToast(error?.message || "Error","error")
     } finally {
       setIsSubmitting(false);
     }
@@ -168,6 +168,12 @@ export default function ProjectForm({ isOpen }) {
     return (
       <div className="p-20 text-center font-mono text-[10px] animate-pulse">
         // SYNCING_SHOWCASE_CONFIG...
+      </div>
+    );
+  if (isError)
+    return (
+      <div className="p-20 text-center font-mono text-[10px] text-red-500 uppercase tracking-widest">
+        // ERROR: FAILED_TO_LOAD_SHOWCASE_CONFIG
       </div>
     );
   if (!isOpen)

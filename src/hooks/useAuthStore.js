@@ -1,5 +1,6 @@
 // store/useAuthStore.js
 import { create } from "zustand";
+import { supabase } from "../lib/supabaseClient";
 
 export const useAuthStore = create((set) => ({
   user: null,

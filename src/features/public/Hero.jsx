@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { Terminal } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { fetchAllGuests, fetchAllProjects } from '../../api/admin';
 import { fetchCommunityStats } from '../../api';
 
 // --- NEW: Reusable CountUp Component ---

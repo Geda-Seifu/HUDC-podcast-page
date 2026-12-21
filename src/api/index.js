@@ -26,7 +26,7 @@ export const uploadScreenshots = async (files) => {
     const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`;
     const filePath = `${fileName}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('project_screenshots') // Make sure this bucket exists!
       .upload(filePath, file);
 

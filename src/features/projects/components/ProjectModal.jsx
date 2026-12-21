@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React from "react";
 import { 
   Code2, Trash2, X, Github, Globe, User, Loader2, 
   ExternalLink, Eye, Info, Database 
@@ -63,7 +63,7 @@ const ProjectModal = ({ approveMutation }) => {
                 <div className="flex items-center gap-2 mt-2">
                   <User className="w-3.5 h-3.5 text-hudc-blue" />
                   <span className="text-xs font-mono font-bold text-hudc-dark/60 uppercase">
-                    author:: {selectedProject.student_name || "anonymous_dev"}
+                    author:: {selectedProject.author || "anonymous_dev"}
                   </span>
                 </div>
               </div>

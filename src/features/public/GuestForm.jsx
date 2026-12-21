@@ -5,7 +5,7 @@ import {
   Twitter, MessageSquare, Calendar, Disc, 
   Lock, Unlock, Terminal as TerminalIcon 
 } from 'lucide-react';
-import { supabase } from '../../lib/supabaseClient';
+import { fetchSystemConfig } from "../../api/admin";
 import { submitGuest } from "../../api/index";
 import LockedState from './components/LockState';
 import FormHeader from './components/FormHeader';
@@ -33,12 +33,9 @@ export default function GuestForm({ isOpen }) {
   const {toast,showToast,hideToast} = useToast()
 
   // Sync with your system_config table
-  const { data: configs, isLoading } = useQuery({
+  const { data: configs, isLoading, isError } = useQuery({
     queryKey: ['system_config'],
-    queryFn: async () => {
-      const { data } = await supabase.from('system_config').select('*');
-      return data;
-    }
+    queryFn: fetchSystemConfig,
   });
 
   const getDBConfig = (id) => configs?.find(c => c.id === id) || { is_enabled: false, value: 'optional' };
@@ -58,14 +55,16 @@ export default function GuestForm({ isOpen }) {
       // can be changed into a modal or toast notification for better UX
       showToast("SUCCESS: Manifest_Pushed","success")
     } catch (error) {
-
-      showToast("Error","error")
+      console.error("Guest submission failed:", error);
+      showToast(error?.message || "Error","error")
     } finally {
       setIsSubmitting(false);
     }
   }
 
   if (isLoading) return <div className="p-20 text-center font-mono text-[10px] animate-pulse text-hudc-blue uppercase tracking-widest">// INITIALIZING_FORM_STREAMS...</div>;
+
+  if (isError) return <div className="p-20 text-center font-mono text-[10px] text-red-500 uppercase tracking-widest">// ERROR: FAILED_TO_LOAD_FORM_CONFIG</div>;
 
   if (!isOpen) return <LockedState head={"Access Denied"} text={"// form_status: encrypted_by_root"}/>;
 

@@ -38,7 +38,7 @@ const ProjectTableBody = ({
                       {project.title}
                     </p>
                     <p className="text-[10px] font-mono text-hudc-dark/40 truncate">
-                      Dev: {project.student_name || "Anonymous"}
+                      Dev: {project.author || "Anonymous"}
                     </p>
 
                     {/* MOBILE-ONLY: Inline Status Badge */}
