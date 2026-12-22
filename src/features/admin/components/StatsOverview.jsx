@@ -4,10 +4,10 @@ import { useProjects } from '../../projects/hooks/useProject';
 // import { useGuests } from '../../guests/hooks/useGuests'; // Assume you have this
 
 export default function StatsOverview() {
-  const { projects, totalCount: projectCount, isLoading: loadingProjects } = useProjects();
+  const { allProjects, totalCount: projectCount, isLoading: loadingProjects } = useProjects();
   
-  // Calculate specific metrics
-  const pendingProjects = projects.filter(p => !p.is_approved).length;
+  // Calculate specific metrics from unfiltered projects
+  const pendingProjects = allProjects.filter(p => !p.is_approved).length;
 
   const stats = [
     {

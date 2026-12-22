@@ -35,6 +35,7 @@ export function useProjects() {
 
   return {
     projects: filteredProjects,
+    allProjects: projects,
     totalCount: projects.length,
     isLoading,
     approve: approveMutation,

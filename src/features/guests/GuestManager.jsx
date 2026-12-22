@@ -6,9 +6,11 @@ import GuestDetailsModal from "./components/GuestDetailModal";
 import Loading from "../../components/animation/Loading";
 
 export default function GuestManager() {
-  const [selectedGuest, setSelectedGuest] = useState(null);
+  const [selectedGuestId, setSelectedGuestId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const { guests, isLoading } = useGuests();
+
+  const selectedGuest = guests.find((g) => g.id === selectedGuestId) || null;
 
   const filteredGuests = guests.filter((g) => 
     g.name?.toLowerCase().includes(searchTerm.toLowerCase())
@@ -29,12 +31,12 @@ export default function GuestManager() {
         />
       </div>
 
-      <GuestTable guests={filteredGuests} onSelectGuest={setSelectedGuest} />
+      <GuestTable guests={filteredGuests} onSelectGuest={(guest) => setSelectedGuestId(guest.id)} />
 
       {selectedGuest && (
         <GuestDetailsModal 
           guest={selectedGuest} 
-          onClose={() => setSelectedGuest(null)} 
+          onClose={() => setSelectedGuestId(null)} 
         />
       )}
     </div>

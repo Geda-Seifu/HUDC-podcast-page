@@ -1,14 +1,14 @@
 import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../../lib/supabaseClient';
-import { Settings, Eye, Lock, EyeOff, Unlock, Loader2 } from 'lucide-react';
+import { Settings, Eye, Lock, EyeOff, Unlock, Loader2, AlertCircle } from 'lucide-react';
 import Loading from '../../../components/animation/Loading';
 
 export default function ConfigPanel() {
   const queryClient = useQueryClient();
 
   // 1. Fetch Config from Supabase
-  const { data: configs, isLoading } = useQuery({
+  const { data: configs, isLoading, isError, error } = useQuery({
     queryKey: ['system_config'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -36,6 +36,15 @@ export default function ConfigPanel() {
 
   if (isLoading) return <Loading text="Syncing_System_Variables..." />;
 
+  if (isError) {
+    return (
+      <div className="p-8 bg-red-50 border border-red-200 rounded-sm flex items-center gap-3 text-red-600 font-mono text-xs uppercase">
+        <AlertCircle className="w-4 h-4 shrink-0" />
+        <span>// failed_to_load_config: {error?.message || 'unknown_error'}</span>
+      </div>
+    );
+  }
+
   const isUpdating = (id) => updateConfig.isPending && updateConfig.variables?.id === id;
 
   // Grouping configs by category for a cleaner UI
@@ -49,6 +58,13 @@ export default function ConfigPanel() {
           // Controlling_Public_Form_Architecture
         </p>
       </header>
+
+      {updateConfig.isError && (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-sm flex items-center gap-3 text-red-600 font-mono text-[10px] font-bold uppercase">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>// update_failed: {updateConfig.error?.message || 'unknown_error'}</span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-8">
         {categories.map((cat) => (

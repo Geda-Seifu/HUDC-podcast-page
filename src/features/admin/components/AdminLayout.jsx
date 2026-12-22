@@ -118,21 +118,21 @@ export default function AdminLayout() {
           <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-hudc-bg rounded-sm border border-hudc-light/20">
             <Cpu className="w-3 h-3 text-hudc-blue animate-pulse" />
             <span className="text-[10px] font-mono text-hudc-dark/60 uppercase">
-              System_Healthy // Latency: 24ms
+              System_Online // Live_Sync
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
               <p className="text-[10px] font-bold text-hudc-dark uppercase">
-                {user?.email.split("@")[0] || "Admin"}_root
+                {user?.email?.split("@")[0] || "Admin"}_root
               </p>
               <p className="text-[9px] font-mono text-green-500 uppercase">
                 Status: Online
               </p>
             </div>
             <div className="w-8 h-8 rounded-full bg-hudc-blue/10 border border-hudc-blue/20 flex items-center justify-center text-hudc-blue font-bold text-xs">
-              {user?.email.charAt(0).toUpperCase() || "A"}
+              {user?.email?.charAt(0)?.toUpperCase() || "A"}
             </div>
           </div>
         </header>

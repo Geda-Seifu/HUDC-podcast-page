@@ -10,12 +10,16 @@ import MetadataRow from "./MetaData";
 const ProjectModal = ({ approveMutation }) => {
  
   
-  const selectedProject = useAdminStore((state) => state.selectedProject);
+  const selectedProjectSnapshot = useAdminStore((state) => state.selectedProject);
   const setSelectedProject = useAdminStore((state) => state.setSelectedProject);
   const showMetadata = useAdminStore((state) => state.showMetadata);
   const setShowMetadata = useAdminStore((state) => state.setShowMetadata);  
   const onClose = useAdminStore((state) => state.closeModal);
-  const { remove } = useProjects();
+  const { allProjects, remove } = useProjects();
+
+  const selectedProject = selectedProjectSnapshot
+    ? allProjects.find((p) => p.id === selectedProjectSnapshot.id) || selectedProjectSnapshot
+    : null;
 
   if (!selectedProject) return null;
 
