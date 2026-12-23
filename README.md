@@ -16,7 +16,15 @@ A community-driven web platform for **Haramaya University Developer Community (H
     <td><img src="docs/screenshots/projectGallery.png" alt="Project Gallery" /></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/AdminDashboard.png" alt="Admin Dashboard" /></td>
+    <td><img src="docs/screenshots/login.png" alt="Admin Login" /></td>
+    <td><img src="docs/screenshots/AdminDashboard.png" alt="Admin Dashboard" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/adminGuests.png" alt="Admin Guest Manager" /></td>
+    <td><img src="docs/screenshots/adminProjects.png" alt="Admin Project Manager" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/adminConfig.png" alt="Admin Config Panel" /></td>
   </tr>
 </table>
 
